@@ -1,5 +1,6 @@
 {
   "title": "Photo & Chemie",
   "description": "Materialsammlung zum Projekt Photo & Chemie.",
-  "tag": "Projekt"
+  "tag": "Projekt",
+  "published": false
 }
