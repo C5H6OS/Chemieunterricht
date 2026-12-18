@@ -29,6 +29,11 @@ for kind in ['materialien','apps']:
         base=f'{kind}/{slug}/'; dest=OUT/kind/slug;dest.mkdir()
         p=dict(kind=kind,slug=slug,title=title,description=desc,tag=tag,url=base,files=[])
         if kind=='materialien':
+            # Optional cover photo, separate from the downloadable materials.
+            cover=folder/'cover.webp'
+            if cover.is_file():
+                shutil.copy2(cover,dest/'cover.webp')
+                p['cover']=base+'cover.webp'
             files=folder/'files'
             if files.is_dir():
                 shutil.copytree(files,dest/'files')
@@ -52,7 +57,9 @@ cards=[]
 for p in projects:
     icon='↗' if p['kind']=='apps' else '↓'
     href=p['url'] + ('index.html' if p['url'].endswith('/') else '')
-    if p['slug']=='uv-perlen' and p['kind']=='materialien':
+    if 'cover' in p:
+        art=f'<div class="projectart" style="position:relative;background:#e8f3ee"><img src="{esc(p["cover"])}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block" loading="lazy" decoding="async"></div>'
+    elif p['slug']=='uv-perlen' and p['kind']=='materialien':
         art='<div class="projectart" aria-hidden="true"><svg viewBox="0 30 270 190"><defs><radialGradient id="ballGrad" cx="32%" cy="28%" r="75%"><stop offset="0%" stop-color="#d7c3ff"/><stop offset="55%" stop-color="#956df0"/><stop offset="100%" stop-color="#5f46c7"/></radialGradient></defs><text x="84" y="73" text-anchor="middle" class="uv-label">UV</text><path class="wave-line" d="M10 130 C20 99 30 99 40 130 S60 161 70 130 S90 99 100 130 S120 161 130 130 S150 99 160 130 S180 161 190 130"/><circle class="ball" cx="225" cy="130" r="36"/></svg></div>'
     else:
         art=f'<span class="projecticon" aria-hidden="true">{icon}</span>'
